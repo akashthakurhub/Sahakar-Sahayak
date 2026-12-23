@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahakar Sahayak | Cooperative Governance Portal</title>
+  <!-- Tailwind CSS CDN for instant styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              blue: '#1e3a8a',
+              darkBlue: '#172554',
+              emerald: '#059669',
+              lightEmerald: '#10b981',
+              slateBg: '#f8fafc'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes wavePulse {
+      0%, 100% { height: 6px; }
+      50% { height: 26px; }
+    }
+    .wave-bar {
+      animation: wavePulse 0.9s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.6s; }
+  </style>
+</head>
+<body class="bg-brand-slateBg text-slate-800 flex flex-col min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="bg-brand-blue text-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center text-xl font-bold border border-white/20">
+          🏛️
+        </div>
+        <div>
+          <h1 id="nav-title" class="text-lg sm:text-xl font-bold tracking-tight">Sahakar Sahayak</h1>
+          <p id="nav-sub" class="text-xs text-blue-200">COOPERATIVE GOVERNANCE & LEGAL ASSISTANCE</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-3">
+        <!-- Language Switcher -->
+        <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-white/10 border border-white/30 text-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-emerald">
+          <option value="en" class="text-slate-900">English</option>
+          <option value="hi" class="text-slate-900">हिन्दी (Hindi)</option>
+          <option value="gu" class="text-slate-900">ગુજરાતી (Gujarati)</option>
+        </select>
+
+        <!-- Quick Grievance Action -->
+        <button onclick="scrollToGrievance()" class="hidden sm:inline-flex items-center space-x-1.5 bg-amber-500 hover:bg-amber-600 text-slate-900 px-3.5 py-1.5 rounded-lg text-sm font-semibold transition shadow-sm">
+          <span>⚠️</span>
+          <span id="nav-btn-grievance">Quick Grievance</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="bg-gradient-to-b from-blue-900/10 to-transparent py-8 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <span id="hero-badge" class="inline-block bg-brand-emerald/10 text-brand-emerald border border-brand-emerald/30 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        ✓ Ministry of Cooperation Digital Assistant
+      </span>
+      <h2 id="hero-title" class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3 tracking-tight">
+        Your Trusted Guide to Cooperative Governance & Schemes
+      </h2>
+      <p id="hero-sub" class="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mb-6">
+        Get direct legal guidance on PACS by-laws, PMFBY crop insurance claims, and cooperative rights in your regional language.
+      </p>
+
+      <!-- Category Cards -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-4xl mx-auto text-left">
+        <button onclick="triggerTopic('pacs')" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-brand-blue hover:shadow-md transition text-left">
+          <span class="text-2xl">🌱</span>
+          <h4 id="card-pacs-title" class="font-bold text-sm text-slate-900 mt-2">PACS Guidelines</h4>
+          <p id="card-pacs-desc" class="text-xs text-slate-500 mt-0.5">Membership & Rules</p>
+        </button>
+        <button onclick="triggerTopic('pmfby')" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-brand-emerald hover:shadow-md transition text-left">
+          <span class="text-2xl">🌾</span>
+          <h4 id="card-pmfby-title" class="font-bold text-sm text-slate-900 mt-2">PMFBY Insurance</h4>
+          <p id="card-pmfby-desc" class="text-xs text-slate-500 mt-0.5">Claims & Status</p>
+        </button>
+        <button onclick="triggerTopic('bylaws')" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-brand-blue hover:shadow-md transition text-left">
+          <span class="text-2xl">⚖️</span>
+          <h4 id="card-bylaws-title" class="font-bold text-sm text-slate-900 mt-2">Legal By-Laws</h4>
+          <p id="card-bylaws-desc" class="text-xs text-slate-500 mt-0.5">Member Rights & Voting</p>
+        </button>
+        <button onclick="scrollToGrievance()" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-amber-500 hover:shadow-md transition text-left">
+          <span class="text-2xl">📝</span>
+          <h4 id="card-grievance-title" class="font-bold text-sm text-slate-900 mt-2">File Grievance</h4>
+          <p id="card-grievance-desc" class="text-xs text-slate-500 mt-0.5">Disputes & Complaints</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN DUAL SPLIT INTERFACE -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-2 gap-6 flex-1">
+    
+    <!-- LEFT PANEL: AI ASSISTANT & CHAT -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm flex flex-col h-[650px]">
+      
+      <!-- Chat Header -->
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-slate-50 rounded-t-2xl">
+        <div class="flex items-center space-x-3">
+          <div class="relative">
+            <span class="w-9 h-9 rounded-full bg-brand-emerald text-white flex items-center justify-center font-bold text-sm">🤖</span>
+            <span class="w-3 h-3 bg-emerald-500 border-2 border-white rounded-full absolute bottom-0 right-0"></span>
+          </div>
+          <div>
+            <h3 id="chat-header-title" class="font-bold text-sm text-slate-900">Sahakar AI Assistant</h3>
+            <span id="chat-status" class="text-xs text-emerald-600 font-medium">● Online (Knowledge-Grounded)</span>
+          </div>
+        </div>
+        <button onclick="clearChat()" title="Reset Conversation" id="btn-clear" class="text-xs text-slate-400 hover:text-slate-600 border border-slate-200 rounded px-2 py-1">Clear</button>
+      </div>
+
+      <!-- Messages History Container -->
+      <div id="chat-box" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-sm">
+        <!-- Initial Assistant Message with TTS Speaker Button -->
+        <div class="flex items-start space-x-2.5">
+          <span class="w-7 h-7 rounded-full bg-brand-emerald/20 text-brand-emerald flex items-center justify-center text-xs flex-shrink-0">🤖</span>
+          <div class="bg-slate-100 border border-slate-200 text-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[85%]">
+            <div class="flex justify-between items-start gap-2">
+              <p id="initial-msg" class="leading-relaxed flex-1">
+                नमस्ते! Sahakar Sahayak में स्वागत है। मैं आपको प्राथमिक कृषि सहकारी समितियों (PACS), PMFBY फसल बीमा, और कानूनी अधिकारों के बारे में प्रामाणिक जानकारी दे सकता हूँ। आप क्या जानना चाहते हैं?
+              </p>
+              <button onclick="speakText(this, document.getElementById('initial-msg').innerText)" title="Listen" class="speak-btn text-xs bg-white border border-slate-300 hover:bg-slate-200 px-1.5 py-0.5 rounded-md flex-shrink-0 transition">🔊</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Suggested Quick Prompt Chips -->
+      <div class="px-4 py-2 border-t border-slate-100 bg-slate-50 flex items-center space-x-2 overflow-x-auto text-xs">
+        <span id="txt-suggested" class="text-slate-400 font-medium whitespace-nowrap">Suggested:</span>
+        <button id="chip-1" onclick="sendQuickPrompt('pacs')" class="bg-white border border-slate-200 hover:border-brand-emerald text-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap">PACS Membership?</button>
+        <button id="chip-2" onclick="sendQuickPrompt('pmfby')" class="bg-white border border-slate-200 hover:border-brand-emerald text-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap">PMFBY Claim Process</button>
+        <button id="chip-3" onclick="sendQuickPrompt('bylaw')" class="bg-white border border-slate-200 hover:border-brand-emerald text-slate-700 px-2.5 py-1 rounded-full whitespace-nowrap">Cooperative By-laws</button>
+      </div>
+
+      <!-- Animated Voice Waveform Indicator (Hidden by Default) -->
+      <div id="voice-indicator" class="hidden px-4 py-2 bg-emerald-50 border-t border-emerald-200 flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <div class="flex items-center space-x-1 h-7">
+            <span class="w-1 bg-brand-emerald rounded-full wave-bar"></span>
+            <span class="w-1 bg-brand-emerald rounded-full wave-bar"></span>
+            <span class="w-1 bg-brand-emerald rounded-full wave-bar"></span>
+            <span class="w-1 bg-brand-emerald rounded-full wave-bar"></span>
+            <span class="w-1 bg-brand-emerald rounded-full wave-bar"></span>
+          </div>
+          <span id="voice-status-text" class="text-xs text-brand-emerald font-semibold">Listening to voice query (Audio Stream)...</span>
+        </div>
+        <span id="voice-badge" class="text-xs bg-brand-emerald text-white px-2 py-0.5 rounded">Voice-Enabled</span>
+      </div>
+
+      <!-- Input Area -->
+      <div class="p-3 border-t border-slate-200 flex items-center space-x-2 bg-white rounded-b-2xl">
+        <!-- Mic Button -->
+        <button id="mic-btn" onclick="toggleVoiceSimulation()" title="Speak in Hindi/Gujarati/English" class="p-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 transition">
+          🎤
+        </button>
+        
+        <!-- Text Input -->
+        <input id="user-input" type="text" placeholder="Type or click the microphone to speak..." onkeypress="handleKey(event)" class="flex-1 text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+
+        <!-- Send Button -->
+        <button onclick="sendMessage()" class="bg-brand-blue hover:bg-brand-darkBlue text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center space-x-1">
+          <span id="btn-send-text">Send</span>
+          <span>➤</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL: COLLAPSIBLE FAQ & GRIEVANCE REGISTRATION -->
+    <div class="space-y-6 flex flex-col h-[650px] overflow-y-auto pr-1">
+      
+      <!-- FAQ SECTION -->
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 id="faq-header" class="font-bold text-base text-slate-900 mb-3 flex items-center space-x-2">
+          <span>📚</span>
+          <span id="faq-header-text">Essential Cooperative Guidance & Rules</span>
+        </h3>
+        
+        <div class="space-y-2 text-sm" id="faq-container">
+          <!-- Item 1 -->
+          <div class="border border-slate-200 rounded-xl p-3">
+            <button onclick="toggleFaq(1)" class="w-full text-left font-semibold text-slate-800 flex justify-between items-center">
+              <span id="faq-q1">What is a Primary Agricultural Credit Society (PACS)?</span>
+              <span id="faq-arrow-1">▾</span>
+            </button>
+            <p id="faq-a1" class="text-xs text-slate-600 mt-2 leading-relaxed hidden">
+              PACS is the grassroots-level village cooperative institution that provides short-term agricultural credit, fertilizers, and seeds directly to farmers and smallholders.
+            </p>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="border border-slate-200 rounded-xl p-3">
+            <button onclick="toggleFaq(2)" class="w-full text-left font-semibold text-slate-800 flex justify-between items-center">
+              <span id="faq-q2">How does PMFBY crop loss settlement work?</span>
+              <span id="faq-arrow-2">▾</span>
+            </button>
+            <p id="faq-a2" class="text-xs text-slate-600 mt-2 leading-relaxed hidden">
+              Crop losses caused by localized hazards (hailstorm, landslide, inundation) must be reported within 72 hours via the Crop Insurance App or through your local cooperative branch.
+            </p>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="border border-slate-200 rounded-xl p-3">
+            <button onclick="toggleFaq(3)" class="w-full text-left font-semibold text-slate-800 flex justify-between items-center">
+              <span id="faq-q3">What are member voting rights in by-laws?</span>
+              <span id="faq-arrow-3">▾</span>
+            </button>
+            <p id="faq-a3" class="text-xs text-slate-600 mt-2 leading-relaxed hidden">
+              Under standard Model By-laws, every active member holds 'One Member, One Vote', regardless of the total shares owned, guaranteeing democratic management.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILE GRIEVANCE FORM CARD -->
+      <div id="grievance-section" class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex-1">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-bold text-base text-slate-900 flex items-center space-x-2">
+            <span>🛡️</span>
+            <span id="form-heading-text">Cooperative Grievance Redressal Form</span>
+          </h3>
+          <span id="tag-govt-redressal" class="text-xs bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded">Govt. Redressal</span>
+        </div>
+        
+        <form id="grievance-form" onsubmit="handleGrievanceSubmit(event)" class="space-y-3 text-sm">
+          <div>
+            <label id="lbl-type" class="block text-xs font-semibold text-slate-700 mb-1">Grievance Category</label>
+            <select id="grv-category" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-brand-blue">
+              <option id="opt-pacs" value="PACS Governance & Credit">PACS Governance & Loan Denial</option>
+              <option id="opt-pmfby" value="PMFBY Insurance Rejection">PMFBY Crop Insurance Delay/Rejection</option>
+              <option id="opt-bylaw" value="Election & By-Law Violation">Election / By-Law Violation</option>
+              <option id="opt-fertilizer" value="Fertilizer / Seed Distribution">Fertilizer or Seed Quality Issue</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label id="lbl-name" class="block text-xs font-semibold text-slate-700 mb-1">Full Name</label>
+              <input id="grv-name" type="text" required placeholder="e.g., Ramesh Patel" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+            </div>
+            <div>
+              <label id="lbl-phone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
+              <input id="grv-phone" type="tel" required placeholder="10-digit mobile" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs">
+            </div>
+          </div>
+
+          <div>
+            <label id="lbl-desc" class="block text-xs font-semibold text-slate-700 mb-1">Dispute / Grievance Description</label>
+            <textarea id="grv-desc" rows="3" required placeholder="Describe the cooperative or scheme issue in detail..." class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs focus:ring-2 focus:ring-brand-blue"></textarea>
+          </div>
+
+          <button type="submit" id="btn-submit-grv" class="w-full bg-brand-emerald hover:bg-brand-lightEmerald text-white font-bold py-2 rounded-xl text-xs transition shadow-sm">
+            Submit Official Grievance
+          </button>
+        </form>
+
+        <!-- Dynamic Success Toast -->
+        <div id="grv-success-box" class="hidden mt-3 p-3 bg-emerald-50 border border-brand-emerald rounded-xl text-xs text-slate-800">
+          <p id="grv-success-title" class="font-bold text-brand-emerald">✅ Grievance Registered Successfully!</p>
+          <p class="mt-1 text-slate-600"><span id="lbl-ref-id">Reference ID:</span> <span id="grv-ref-id" class="font-mono font-bold text-slate-900">#COOP-2026-8921</span></p>
+          <p id="grv-success-sub" class="mt-0.5 text-slate-500">Your complaint has been forwarded to the District Registrar of Cooperative Societies (RCS).</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-5 mt-auto border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+      <div>
+        <p id="footer-title" class="font-semibold text-slate-300">Sahakar Sahayak Portal — Initiative for Cooperative Democracy</p>
+        <p id="footer-desc" class="text-slate-500">Ministry of Cooperation Guidelines & Multilingual Legal Intelligence Prototype</p>
+      </div>
+      <div class="flex items-center space-x-4">
+        <span id="footer-helpline">📞 Toll-Free Helpline: 1800-180-1551</span>
+        <span id="footer-security">🔒 Secure & Compliant</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FRONTEND LOGIC -->
+  <script>
+    let currentLang = 'en';
+
+    const i18n = {
+      en: {
+        navTitle: "Sahakar Sahayak",
+        navSub: "COOPERATIVE GOVERNANCE & LEGAL ASSISTANCE",
+        quickGrievance: "Quick Grievance",
+        heroBadge: "✓ Ministry of Cooperation Digital Assistant",
+        heroTitle: "Your Trusted Guide to Cooperative Governance & Schemes",
+        heroSub: "Get direct legal guidance on PACS by-laws, PMFBY crop insurance claims, and cooperative rights in your regional language.",
+        cardPacs: "PACS Guidelines",
+        cardPacsDesc: "Membership & Rules",
+        cardPmfby: "PMFBY Insurance",
+        cardPmfbyDesc: "Claims & Status",
+        cardBylaws: "Legal By-Laws",
+        cardBylawsDesc: "Member Rights & Voting",
+        cardGrievance: "File Grievance",
+        cardGrievanceDesc: "Disputes & Complaints",
+        initialMsg: "Hello! Welcome to Sahakar Sahayak. I can provide accurate guidance on Primary Agricultural Credit Societies (PACS), PMFBY crop insurance, and cooperative by-laws. What would you like to know?",
+        chatHeaderTitle: "Sahakar AI Assistant",
+        chatStatus: "● Online (Knowledge-Grounded)",
+        btnClear: "Clear",
+        txtSuggested: "Suggested:",
+        chip1: "PACS Membership?",
+        chip2: "PMFBY Claim Process",
+        chip3: "Cooperative By-laws",
+        inputPlaceholder: "Type or click the microphone to speak...",
+        btnSendText: "Send",
+        voiceStatusText: "Listening to voice query (Audio Stream)...",
+        voiceBadge: "Voice-Enabled",
+        // FAQs
+        faqHeaderText: "Essential Cooperative Guidance & Rules",
+        faqQ1: "What is a Primary Agricultural Credit Society (PACS)?",
+        faqA1: "PACS is the grassroots-level village cooperative institution that provides short-term agricultural credit, fertilizers, and seeds directly to farmers and smallholders.",
+        faqQ2: "How does PMFBY crop loss settlement work?",
+        faqA2: "Crop losses caused by localized hazards (hailstorm, landslide, inundation) must be reported within 72 hours via the Crop Insurance App or through your local cooperative branch.",
+        faqQ3: "What are member voting rights in by-laws?",
+        faqA3: "Under standard Model By-laws, every active member holds 'One Member, One Vote', regardless of the total shares owned, guaranteeing democratic management.",
+        // Grievance Form
+        formHeadingText: "Cooperative Grievance Redressal Form",
+        tagGovtRedressal: "Govt. Redressal",
+        lblType: "Grievance Category",
+        optPacs: "PACS Governance & Loan Denial",
+        optPmfby: "PMFBY Crop Insurance Delay/Rejection",
+        optBylaw: "Election / By-Law Violation",
+        optFertilizer: "Fertilizer or Seed Quality Issue",
+        lblName: "Full Name",
+        lblPhone: "Mobile Number",
+        namePlaceholder: "e.g., Ramesh Patel",
+        phonePlaceholder: "10-digit mobile",
+        lblDesc: "Dispute / Grievance Description",
+        descPlaceholder: "Describe the cooperative or scheme issue in detail...",
+        btnSubmitGrv: "Submit Official Grievance",
+        grvSuccessTitle: "✅ Grievance Registered Successfully!",
+        lblRefId: "Reference ID:",
+        grvSuccessSub: "Your complaint has been forwarded to the District Registrar of Cooperative Societies (RCS).",
+        // Footer
+        footerTitle: "Sahakar Sahayak Portal — Initiative for Cooperative Democracy",
+        footerDesc: "Ministry of Cooperation Guidelines & Multilingual Legal Intelligence Prototype",
+        footerHelpline: "📞 Toll-Free Helpline: 1800-180-1551",
+        footerSecurity: "🔒 Secure & Compliant"
+      },
+      hi: {
+        navTitle: "सहकार सहायक",
+        navSub: "सहकारी शासन एवं विधिक सहायता पोर्टल",
+        quickGrievance: "शिकायत दर्ज करें",
+        heroBadge: "✓ सहकारिता मंत्रालय डिजिटल सहायक",
+        heroTitle: "सहकारी शासन और सरकारी योजनाओं का आपका विश्वसनीय साथी",
+        heroSub: "PACS उपनियमों, PMFBY फसल बीमा दावों और अपने कानूनी अधिकारों की सीधी जानकारी अपनी क्षेत्रीय भाषा में प्राप्त करें।",
+        cardPacs: "PACS दिशा-निर्देश",
+        cardPacsDesc: "सदस्यता और संचालन नियम",
+        cardPmfby: "PMFBY फसल बीमा",
+        cardPmfbyDesc: "दावा प्रक्रिया एवं स्थिति",
+        cardBylaws: "कानूनी उपनियम",
+        cardBylawsDesc: "मतदान और सदस्य अधिकार",
+        cardGrievance: "शिकायत दर्ज करें",
+        cardGrievanceDesc: "विवाद और समाधान",
+        initialMsg: "नमस्ते! सहकार सहायक में आपका स्वागत है। मैं आपको प्राथमिक कृषि सहकारी समितियों (PACS), PMFBY फसल बीमा और सहकारी नियमों के बारे में सटीक मार्गदर्शन दे सकता हूँ। आप क्या सहायता चाहते हैं?",
+        chatHeaderTitle: "सहकार एआई सहायक",
+        chatStatus: "● ऑनलाइन (प्रमाणित ज्ञान आधारित)",
+        btnClear: "रीसेट करें",
+        txtSuggested: "सुझाव:",
+        chip1: "PACS सदस्यता?",
+        chip2: "PMFBY क्लेम प्रक्रिया",
+        chip3: "सहकारी उपनियम",
+        inputPlaceholder: "प्रश्न लिखें या बोलने के लिए माइक दबाएं...",
+        btnSendText: "भेजें",
+        voiceStatusText: "आपकी आवाज़ सुनी जा रही है (ऑडियो स्ट्रीम)...",
+        voiceBadge: "ध्वनि-सक्षम",
+        // FAQs
+        faqHeaderText: "आवश्यक सहकारी मार्गदर्शन एवं नियम",
+        faqQ1: "प्राथमिक कृषि ऋण समिति (PACS) क्या है?",
+        faqA1: "PACS ग्राम स्तर की सहकारी संस्था है जो किसानों को अल्पकालिक कृषि ऋण, खाद, बीज और आवश्यक सेवाएं सीधे प्रदान करती है।",
+        faqQ2: "PMFBY फसल नुकसान का निपटान कैसे होता है?",
+        faqA2: "ओलावृष्टि, जलभराव या अन्य आपदाओं से हुए नुकसान की सूचना 72 घंटे के भीतर 'Crop Insurance App' या बैंक शाखा को देना अनिवार्य है।",
+        faqQ3: "उपनियमों में सदस्यों के मतदान अधिकार क्या हैं?",
+        faqA3: "मानक मॉडल उपनियमों के तहत प्रत्येक सक्रिय सदस्य के पास 'एक सदस्य, एक मत' का अधिकार होता है, चाहे उसके पास कितने भी शेयर हों।",
+        // Grievance Form
+        formHeadingText: "सहकारी शिकायत निवारण प्रपत्र",
+        tagGovtRedressal: "सरकारी निवारण",
+        lblType: "शिकायत की श्रेणी",
+        optPacs: "PACS शासन एवं ऋण अस्वीकृति",
+        optPmfby: "PMFBY फसल बीमा विलंब/अस्वीकृति",
+        optBylaw: "चुनाव / उपनियम उल्लंघन",
+        optFertilizer: "खाद या बीज गुणवत्ता समस्या",
+        lblName: "पूरा नाम",
+        lblPhone: "मोबाइल नंबर",
+        namePlaceholder: "जैसे, रमेश भाई पटेल",
+        phonePlaceholder: "10 अंकों का मोबाइल नंबर",
+        lblDesc: "विवाद / शिकायत का विवरण",
+        descPlaceholder: "सहकारी समिति या योजना से संबंधित समस्या विस्तार से लिखें...",
+        btnSubmitGrv: "आधिकारिक शिकायत दर्ज करें",
+        grvSuccessTitle: "✅ शिकायत सफलतापूर्वक पंजीकृत हुई!",
+        lblRefId: "संदर्भ संख्या:",
+        grvSuccessSub: "आपकी शिकायत जिला सहकारिता पंजीयक (RCS) को भेज दी गई है।",
+        // Footer
+        footerTitle: "सहकार सहायक पोर्टल — सहकारी लोकतंत्र के लिए पहल",
+        footerDesc: "सहकारिता मंत्रालय दिशानिर्देश एवं बहुभाषी विधिक सहायता प्रोटोटाइप",
+        footerHelpline: "📞 टोल-फ्री हेल्पलाइन: 1800-180-1551",
+        footerSecurity: "🔒 सुरक्षित एवं प्रामाणिक"
+      },
+      gu: {
+        navTitle: "સહકાર સહાયક",
+        navSub: "સહકારી શાસન અને કાનૂની સહાય પોર્ટલ",
+        quickGrievance: "ફરિયાદ નોંધાવો",
+        heroBadge: "✓ સહકાર મંત્રાલય ડિજિટલ સહાયક",
+        heroTitle: "સહકારી શાસન અને યોજનાઓ માટે તમારું વિશ્વસનીય માર્ગદર્શક",
+        heroSub: "PACS પેટાનિયમો, PMFBY પાક વીમા દાવાઓ અને તમારા સહકારી અધિકારો વિશે સરળ ભાષામાં માર્ગદર્શન મેળવો.",
+        cardPacs: "PACS માર્ગદર્શિકા",
+        cardPacsDesc: "સભ્યપદ અને નિયમો",
+        cardPmfby: "PMFBY પાક વીમો",
+        cardPmfbyDesc: "દાવા અને પ્રક્રિયા",
+        cardBylaws: "કાનૂની પેટાનિયમો",
+        cardBylawsDesc: "મતદાન અને સભ્ય અધિકારો",
+        cardGrievance: "ફરિયાદ નોંધાવો",
+        cardGrievanceDesc: "વિવાદ અને નિવારણ",
+        initialMsg: "નમસ્તે! સહકાર સહાયકમાં આપનું સ્વાગત છે. હું તમને પ્રાથમિક કૃષિ ધિરાણ મંડળીઓ (PACS), PMFBY પાક વીમો અને સહકારી પેટાનિયમો વિશે ચોક્કસ માહિતી આપી શકું છું. તમે શું જાણવા માંગો છો?",
+        chatHeaderTitle: "સહકાર AI સહાયક",
+        chatStatus: "● ઓનલાઇન (ચકાસાયેલ માહિતી આધારિત)",
+        btnClear: "રીસેટ કરો",
+        txtSuggested: "સૂચનો:",
+        chip1: "PACS સભ્યપદ?",
+        chip2: "PMFBY દાવા પ્રક્રિયા",
+        chip3: "સહકારી પેટાનિયમો",
+        inputPlaceholder: "લખો અથવા બોલવા માટે માઇક દબાવો...",
+        btnSendText: "મોકલો",
+        voiceStatusText: "તમારો અવાજ સાંભળવામાં આવી રહ્યો છે...",
+        voiceBadge: "ધ્વનિ-સક્ષમ",
+        // FAQs
+        faqHeaderText: "મહત્વપૂર્ણ સહકારી માર્ગદર્શન અને નિયમો",
+        faqQ1: "પ્રાથમિક કૃષિ ધિરાણ મંડળી (PACS) શું છે?",
+        faqA1: "PACS એ ગ્રામ્ય સ્તરની સહકારી સંસ્થા છે જે ખેડૂતોને ટૂંકા ગાળાનું કૃષિ ધિરાણ, ખાતર અને બિયારણ સીધા જ પૂરું પાડે છે.",
+        faqQ2: "PMFBY પાક નુકસાન ક્લેમ કેવી રીતે થાય છે?",
+        faqA2: "અતિવૃષ્ટિ કે કરા પડવાથી થયેલા નુકસાનની જાણ 72 કલાકની અંદર 'ક્રોપ ઇન્સ્યોરન્સ એપ' અથવા બેંક દ્વારા કરવી ફરજિયાત છે.",
+        faqQ3: "પેટાનિયમોમાં સભ્યોના મતદાન અધિકારો શું છે?",
+        faqA3: "મોડેલ બાય-લોઝ હેઠળ દરેક સભ્ય પાસે 'એક સભ્ય, એક મત' નો અધિકાર હોય છે, જે લોકશાહી વહીવટની ખાતરી આપે છે.",
+        // Grievance Form
+        formHeadingText: "સહકારી ફરિયાદ નિવારણ ફોર્મ",
+        tagGovtRedressal: "સરકારી નિવારણ",
+        lblType: "ફરિયાદનો પ્રકાર",
+        optPacs: "PACS વહીવટ અને લોન નામંજૂરી",
+        optPmfby: "PMFBY પાક વીમા વિલંબ/નામંજૂરી",
+        optBylaw: "ચૂંટણી / પેટાનિયમોનો ભંગ",
+        optFertilizer: "ખાતર અથવા બિયારણ ગુણવત્તા પ્રશ્ન",
+        lblName: "પૂરું નામ",
+        lblPhone: "મોબાઈલ નંબર",
+        namePlaceholder: "દા.ત., રમેશભાઈ પટેલ",
+        phonePlaceholder: "10 અંકનો મોબાઈલ નંબર",
+        lblDesc: "વિવાદ / ફરિયાદની વિગત",
+        descPlaceholder: "મંડળી કે યોજનાને લગતી વિગતવાર માહિતી લખો...",
+        btnSubmitGrv: "સત્તાવાર ફરિયાદ નોંધાવો",
+        grvSuccessTitle: "✅ ફરિયાદ સફળતાપૂર્વક નોંધાઈ ગઈ છે!",
+        lblRefId: "સંદર્ભ નંબર:",
+        grvSuccessSub: "તમારી ફરિયાદ જિલ્લા સહકારી રજિસ્ટ્રાર (RCS) ને મોકલી દેવામાં આવી છે.",
+        // Footer
+        footerTitle: "સહકાર સહાયક પોર્ટલ — સહકારી લોકશાહી માટેની પહેલ",
+        footerDesc: "સહકાર મંત્રાલય માર્ગદર્શિકા અને બહુભાષી કાનૂની સહાય પ્રોટોટાઇપ",
+        footerHelpline: "📞 ટોલ-ફ્રી હેલ્પલાઇન: 1800-180-1551",
+        footerSecurity: "🔒 સુરક્ષિત અને ચકાસાયેલ"
+      }
+    };
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      const data = i18n[lang];
+
+      // Navbar
+      document.getElementById('nav-title').innerText = data.navTitle;
+      document.getElementById('nav-sub').innerText = data.navSub;
+      document.getElementById('nav-btn-grievance').innerText = data.quickGrievance;
+
+      // Hero
+      document.getElementById('hero-badge').innerText = data.heroBadge;
+      document.getElementById('hero-title').innerText = data.heroTitle;
+      document.getElementById('hero-sub').innerText = data.heroSub;
+
+      // Cards
+      document.getElementById('card-pacs-title').innerText = data.cardPacs;
+      document.getElementById('card-pacs-desc').innerText = data.cardPacsDesc;
+      document.getElementById('card-pmfby-title').innerText = data.cardPmfby;
+      document.getElementById('card-pmfby-desc').innerText = data.cardPmfbyDesc;
+      document.getElementById('card-bylaws-title').innerText = data.cardBylaws;
+      document.getElementById('card-bylaws-desc').innerText = data.cardBylawsDesc;
+      document.getElementById('card-grievance-title').innerText = data.cardGrievance;
+      document.getElementById('card-grievance-desc').innerText = data.cardGrievanceDesc;
+
+      // Chat controls & placeholders
+      document.getElementById('initial-msg').innerText = data.initialMsg;
+      document.getElementById('chat-header-title').innerText = data.chatHeaderTitle;
+      document.getElementById('chat-status').innerText = data.chatStatus;
+      document.getElementById('btn-clear').innerText = data.btnClear;
+      document.getElementById('txt-suggested').innerText = data.txtSuggested;
+      document.getElementById('chip-1').innerText = data.chip1;
+      document.getElementById('chip-2').innerText = data.chip2;
+      document.getElementById('chip-3').innerText = data.chip3;
+      document.getElementById('user-input').placeholder = data.inputPlaceholder;
+      document.getElementById('btn-send-text').innerText = data.btnSendText;
+      document.getElementById('voice-status-text').innerText = data.voiceStatusText;
+      document.getElementById('voice-badge').innerText = data.voiceBadge;
+
+      // FAQs
+      document.getElementById('faq-header-text').innerText = data.faqHeaderText;
+      document.getElementById('faq-q1').innerText = data.faqQ1;
+      document.getElementById('faq-a1').innerText = data.faqA1;
+      document.getElementById('faq-q2').innerText = data.faqQ2;
+      document.getElementById('faq-a2').innerText = data.faqA2;
+      document.getElementById('faq-q3').innerText = data.faqQ3;
+      document.getElementById('faq-a3').innerText = data.faqA3;
+
+      // Grievance Form
+      document.getElementById('form-heading-text').innerText = data.formHeadingText;
+      document.getElementById('tag-govt-redressal').innerText = data.tagGovtRedressal;
+      document.getElementById('lbl-type').innerText = data.lblType;
+      document.getElementById('opt-pacs').innerText = data.optPacs;
+      document.getElementById('opt-pmfby').innerText = data.optPmfby;
+      document.getElementById('opt-bylaw').innerText = data.optBylaw;
+      document.getElementById('opt-fertilizer').innerText = data.optFertilizer;
+      document.getElementById('lbl-name').innerText = data.lblName;
+      document.getElementById('lbl-phone').innerText = data.lblPhone;
+      document.getElementById('grv-name').placeholder = data.namePlaceholder;
+      document.getElementById('grv-phone').placeholder = data.phonePlaceholder;
+      document.getElementById('lbl-desc').innerText = data.lblDesc;
+      document.getElementById('grv-desc').placeholder = data.descPlaceholder;
+      document.getElementById('btn-submit-grv').innerText = data.btnSubmitGrv;
+      document.getElementById('grv-success-title').innerText = data.grvSuccessTitle;
+      document.getElementById('lbl-ref-id').innerText = data.lblRefId;
+      document.getElementById('grv-success-sub').innerText = data.grvSuccessSub;
+
+      // Footer
+      document.getElementById('footer-title').innerText = data.footerTitle;
+      document.getElementById('footer-desc').innerText = data.footerDesc;
+      document.getElementById('footer-helpline').innerText = data.footerHelpline;
+      document.getElementById('footer-security').innerText = data.footerSecurity;
+      clearChat();
+    }
+
+    // TEXT-TO-SPEECH FUNCTION
+    function speakText(btn, text) {
+      if (!('speechSynthesis' in window)) {
+        alert('Your browser does not support text-to-speech.');
+        return;
+      }
+
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        document.querySelectorAll('.speak-btn').forEach(b => b.innerText = '🔊');
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(text);
+
+      if (currentLang === 'hi') {
+        utterance.lang = 'hi-IN';
+      } else if (currentLang === 'gu') {
+        utterance.lang = 'gu-IN';
+      } else {
+        utterance.lang = 'en-IN';
+      }
+
+      utterance.rate = 0.95;
+      btn.innerText = '⏹️';
+
+      utterance.onend = () => {
+        btn.innerText = '🔊';
+      };
+
+      utterance.onerror = () => {
+        btn.innerText = '🔊';
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    const responses = {
+      pacs: {
+        en: "To obtain membership in a PACS (Primary Agricultural Credit Society), you must submit an application form along with land records (Khasra/Khatauni) or tenant proof to the PACS Secretary. Under Model By-laws 2023, membership must be approved or reasons provided within 30 days.",
+        hi: "PACS (प्राथमिक कृषि साख समिति) की सदस्यता प्राप्त करने के लिए आपको खसरा/खतौनी और पहचान प्रमाण के साथ समिति सचिव को आवेदन देना होगा। नए मॉडल उपनियमों के तहत आवेदन पर 30 दिनों के भीतर निर्णय लेना अनिवार्य है।",
+        gu: "PACS (પ્રાથમિક કૃષિ ધિરાણ મંડળી) ના સભ્ય બનવા માટે ગામના ખેડૂતે 7/12, 8-A અને ઓળખ પુરાવા સાથે મંડળી સેક્રેટરીને અરજી કરવાની રહેશે. નિયમો મુજબ 30 દિવસમાં સભ્યપદ મંજૂર કરવું આવશ્યક છે."
+      },
+      pmfby: {
+        en: "Under PMFBY (Pradhan Mantri Fasal Bima Yojana), in case of localized disasters such as hailstorms or excessive waterlogging, you must report the loss within 72 hours via the Crop Insurance App, your bank, or the nearest Agriculture Officer.",
+        hi: "PMFBY फसल बीमा के तहत ओलावृष्टि या जलभराव से नुकसान होने पर किसान को 72 घंटे के भीतर 'Crop Insurance App' या अपने बैंक/कृषि अधिकारी को सूचना देना अनिवार्य है। यदि बीमा क्लेम रोका गया है, तो आप शिकायत दर्ज कर सकते हैं।",
+        gu: "PMFBY પાક વીમા યોજના હેઠળ અતિવૃષ્ટિ કે કરા પડવાથી નુકસાન થાય તો 72 કલાકની અંદર ક્રોપ ઇન્સ્યોરન્સ એપ અથવા બેંક દ્વારા જાણ કરવી ફરજિયાત છે. જો વીમો ન મળે તો તમે ફરિયાદ નોંધાવી શકો છો."
+      },
+      bylaws: {
+        en: "Cooperative societies adhere strictly to democratic governance: 'One Member, One Vote'. Any amendment in by-laws requires a 2/3rd majority in a validly convened General Body Meeting (GBM) with prior notice.",
+        hi: "सहकारी समितियां 'एक सदस्य, एक मत' के लोकतांत्रिक सिद्धांत पर काम करती हैं। किसी भी उपनियम (By-law) में बदलाव के लिए आम सभा (GBM) में 2/3 बहुमत और पूर्व सूचना आवश्यक होती है।",
+        gu: "સહકારી મંડળીઓ લોકશાહી ઢબે ચાલે છે: 'એક સભ્ય, એક મત'. પેટાનિયમોમાં કોઈ પણ સુધારા માટે સામાન્ય સભા (GBM) માં 2/3 બહુમતી જરૂરી છે."
+      },
+      grievance: {
+        en: "If a cooperative committee or PACS denies legal service or delays insurance payout, you can escalate the grievance to the District Registrar of Cooperative Societies (RCS).",
+        hi: "यदि कोई सहकारी समिति आपका वाजिब काम रोकने या बीमा क्लेम में अनुचित देरी करे, तो आप जिला सहकारिता पंजीयक (RCS) को सीधी शिकायत भेज सकते हैं।",
+        gu: "જો મંડળી વાજબી સહાય ન આપે કે પાક વીમામાં મુશ્કેલી કરે, તો તમે જિલ્લા સહકારી રજિસ્ટ્રાર (RCS) સમક્ષ ફરિયાદ નોંધાવી શકો છો."
+      }
+    };
+
+    function sendMessage() {
+      const input = document.getElementById('user-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendMessage('user', text);
+      input.value = '';
+
+      const lower = text.toLowerCase();
+      let key = 'pacs';
+      let isGrievanceSuggestion = false;
+
+      if (lower.includes('pmfby') || lower.includes('insurance') || lower.includes('बीमा') || lower.includes('વીમો')) {
+        key = 'pmfby';
+        isGrievanceSuggestion = true;
+      } else if (lower.includes('law') || lower.includes('rule') || lower.includes('नियम') || lower.includes('હક્ક')) {
+        key = 'bylaws';
+      } else if (lower.includes('complain') || lower.includes('grievance') || lower.includes('शिकायत') || lower.includes('ફરિયાદ')) {
+        key = 'grievance';
+        isGrievanceSuggestion = true;
+      }
+
+      setTimeout(() => {
+        const reply = responses[key][currentLang];
+        appendAssistantMessage(reply, isGrievanceSuggestion);
+      }, 600);
+    }
+
+    function appendMessage(sender, text) {
+      const chatBox = document.getElementById('chat-box');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start space-x-2.5 justify-end';
+      msgDiv.innerHTML = `
+        <div class="bg-brand-emerald text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] shadow-sm">
+          <p>${escapeHtml(text)}</p>
+        </div>
+        <span class="w-7 h-7 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs flex-shrink-0">👤</span>
+      `;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function appendAssistantMessage(text, showAutofill = false) {
+      const chatBox = document.getElementById('chat-box');
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start space-x-2.5';
+
+      let buttonHtml = '';
+      if (showAutofill) {
+        const btnLabels = {
+          en: "Auto-fill Grievance Form",
+          hi: "शिकायत फॉर्म स्वतः भरें",
+          gu: "ફરિયાદ ફોર્મ આપોઆપ ભરો"
+        };
+        buttonHtml = `
+          <div class="mt-2.5 pt-2 border-t border-slate-200">
+            <button onclick="autofillGrievance('PMFBY Insurance Rejection', 'Auto-drafted: Crop insurance claims held without formal rejection notice.')" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-2.5 py-1 rounded-lg transition shadow-xs flex items-center space-x-1">
+              <span>📋</span>
+              <span>${btnLabels[currentLang]}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      const safeText = text.replace(/'/g, "\\'");
+
+      msgDiv.innerHTML = `
+        <span class="w-7 h-7 rounded-full bg-brand-emerald/20 text-brand-emerald flex items-center justify-center text-xs flex-shrink-0">🤖</span>
+        <div class="bg-slate-100 border border-slate-200 text-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[85%] relative">
+          <div class="flex justify-between items-start gap-2">
+            <p class="leading-relaxed flex-1">${text}</p>
+            <button onclick="speakText(this, '${safeText}')" title="Listen" class="speak-btn text-xs bg-white border border-slate-300 hover:bg-slate-200 px-1.5 py-0.5 rounded-md flex-shrink-0 transition">🔊</button>
+          </div>
+          ${buttonHtml}
+        </div>
+      `;
+      chatBox.appendChild(msgDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function handleKey(e) {
+      if (e.key === 'Enter') sendMessage();
+    }
+
+    function sendQuickPrompt(topic) {
+      const prompts = {
+        pacs: { en: "How can a farmer apply for PACS membership?", hi: "किसान PACS सदस्यता के लिए कैसे आवेदन करे?", gu: "ખેડૂત PACS સભ્યપદ માટે કેવી રીતે અરજી કરી શકે?" },
+        pmfby: { en: "What is the timeline for PMFBY insurance claim?", hi: "PMFBY फसल बीमा क्लेम की समय सीमा क्या है?", gu: "PMFBY પાક વીમા દાવાની સમયમર્યાદા શું છે?" },
+        bylaw: { en: "What are the voting rights in cooperative by-laws?", hi: "सहकारी उपनियमों में सदस्यों के मतदान अधिकार क्या हैं?", gu: "સહકારી નિયમોમાં સભ્યોના મતદાન અધિકાર શું છે?" }
+      };
+      document.getElementById('user-input').value = prompts[topic][currentLang];
+      sendMessage();
+    }
+
+    function triggerTopic(topic) {
+      sendQuickPrompt(topic === 'bylaws' ? 'bylaw' : topic);
+    }
+
+    let isVoiceActive = false;
+    function toggleVoiceSimulation() {
+      const indicator = document.getElementById('voice-indicator');
+      const micBtn = document.getElementById('mic-btn');
+      const input = document.getElementById('user-input');
+
+      isVoiceActive = !isVoiceActive;
+
+      if (isVoiceActive) {
+        indicator.classList.remove('hidden');
+        micBtn.classList.add('bg-emerald-100', 'text-brand-emerald', 'border-brand-emerald');
+        
+        setTimeout(() => {
+          if (isVoiceActive) {
+            const voicePhrases = {
+              en: "PMFBY crop insurance claim is not settled yet",
+              hi: "मेरी पीएमएफबीवाई फसल बीमा क्लेम अभी तक नहीं मिली है",
+              gu: "મારી પીએમએફબીવાય પાક વીમા ક્લેમ હજુ સુધી જમા નથી થઈ"
+            };
+            input.value = voicePhrases[currentLang];
+            toggleVoiceSimulation();
+            sendMessage();
+          }
+        }, 2200);
+      } else {
+        indicator.classList.add('hidden');
+        micBtn.classList.remove('bg-emerald-100', 'text-brand-emerald', 'border-brand-emerald');
+      }
+    }
+
+    function toggleFaq(id) {
+      const ans = document.getElementById('faq-a' + id);
+      const arrow = document.getElementById('faq-arrow-' + id);
+      const isHidden = ans.classList.contains('hidden');
+
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById('faq-a' + i).classList.add('hidden');
+        document.getElementById('faq-arrow-' + i).innerText = '▾';
+      }
+
+      if (isHidden) {
+        ans.classList.remove('hidden');
+        arrow.innerText = '▴';
+      }
+    }
+
+    function scrollToGrievance() {
+      document.getElementById('grievance-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function autofillGrievance(category, text) {
+      document.getElementById('grv-category').value = category;
+      document.getElementById('grv-name').value = "Ramesh Bhai Patel";
+      document.getElementById('grv-phone').value = "9876543210";
+      document.getElementById('grv-desc').value = text;
+      scrollToGrievance();
+    }
+
+    function handleGrievanceSubmit(e) {
+      e.preventDefault();
+      const successBox = document.getElementById('grv-success-box');
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('grv-ref-id').innerText = `#COOP-2026-${randomNum}`;
+      successBox.classList.remove('hidden');
+      successBox.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearChat() {
+      document.getElementById('chat-box').innerHTML = `
+        <div class="flex items-start space-x-2.5">
+          <span class="w-7 h-7 rounded-full bg-brand-emerald/20 text-brand-emerald flex items-center justify-center text-xs flex-shrink-0">🤖</span>
+          <div class="bg-slate-100 border border-slate-200 text-slate-800 p-3 rounded-2xl rounded-tl-none max-w-[85%]">
+            <div class="flex justify-between items-start gap-2">
+              <p id="initial-msg" class="leading-relaxed flex-1">${i18n[currentLang].initialMsg}</p>
+              <button onclick="speakText(this, document.getElementById('initial-msg').innerText)" title="Listen" class="speak-btn text-xs bg-white border border-slate-300 hover:bg-slate-200 px-1.5 py-0.5 rounded-md flex-shrink-0 transition">🔊</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(string) {
+      return String(string).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[s]);
+    }
+    // Script ke aakhiri me add karein:
+    changeLanguage(document.getElementById('lang-select').value);
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "sahakar-sahayak-prototype",
+  "version": "1.0.0",
+  "description": "Prototype for Sahakar Sahayak Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
